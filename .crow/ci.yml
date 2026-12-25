@@ -1,0 +1,13 @@
+when:
+  - event: pull_request
+  - event: push
+    branch: master
+
+steps:
+  - name: check
+    image: oven/bun:1
+    commands:
+      - "bun install --frozen-lockfile"
+      - "bun run lint"
+      - "bun run typecheck"
+      - "cd worker && bun tsc --noEmit"
